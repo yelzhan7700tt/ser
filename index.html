@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шебер сынып сертификаты</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8f4fd 0%, #f0f8ff 40%, #fef9f0 70%, #f5f0ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 25%, rgba(100,160,255,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 75%, rgba(180,120,255,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(255,200,80,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    padding: 24px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(100,160,255,0.2);
+    border-radius: 20px;
+    padding: 48px 44px;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 20px 60px rgba(80,120,200,0.12), 0 4px 16px rgba(0,0,0,0.06);
+    animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, #4f9cf9, #a78bfa);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+    box-shadow: 0 8px 24px rgba(79,156,249,0.35);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e2a4a;
+    text-align: center;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #7a8ab0;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .topic-badge {
+    background: linear-gradient(135deg, rgba(79,156,249,0.08), rgba(167,139,250,0.08));
+    border: 1px solid rgba(79,156,249,0.22);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: #4a6aaa;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .topic-badge .label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #9a8aba;
+    margin-bottom: 6px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #8a9aba;
+    margin-bottom: 10px;
+  }
+
+  input {
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    border: 2px solid rgba(100,160,255,0.2);
+    border-radius: 12px;
+    padding: 15px 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #1e2a4a;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    margin-bottom: 24px;
+  }
+
+  input::placeholder { color: rgba(120,140,180,0.35); }
+
+  input:focus {
+    border-color: rgba(79,156,249,0.55);
+    box-shadow: 0 0 0 4px rgba(79,156,249,0.1);
+  }
+
+  .main-btn {
+    width: 100%;
+    padding: 17px;
+    background: linear-gradient(135deg, #4f9cf9 0%, #7c6af7 50%, #a78bfa 100%);
+    background-size: 200% 100%;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    transition: background-position 0.4s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 8px 24px rgba(79,156,249,0.35);
+  }
+
+  .main-btn:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(79,156,249,0.45);
+  }
+
+  .main-btn:active { transform: translateY(0); }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 11px;
+    color: #b0bcd0;
+  }
+
+  #certCanvas { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <div class="card-icon">🎓</div>
+    <h1>Шебер сынып<br>Сертификаты</h1>
+    <p class="subtitle">Аяқтағандығын растайтын ресми куәлік</p>
+
+    <div class="topic-badge">
+      <span class="label">Шебер сынып тақырыбы</span>
+      Жасанды интеллект және геймификация:<br>заманауи сабақтың жаңа мүмкіндіктері
+    </div>
+
+    <label>Аты-жөніңізді енгізіңіз</label>
+    <input type="text" id="nameInput" placeholder="Мысалы: Айгүл Сейітқалиқызы" autocomplete="off" />
+
+    <button class="main-btn" onclick="generateCert()">⬇ &nbsp;Сертификатты жүктеу</button>
+    <p class="footer-note">JPG форматында жүктеледі</p>
+  </div>
+</div>
+
+<canvas id="certCanvas" width="1600" height="1130"></canvas>
+
+<script>
+function generateCert() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) {
+    const inp = document.getElementById('nameInput');
+    inp.style.borderColor = 'rgba(240,80,80,0.6)';
+    inp.focus();
+    setTimeout(() => inp.style.borderColor = 'rgba(100,160,255,0.2)', 1800);
+    return;
+  }
+  drawCertificate(name);
+  const canvas = document.getElementById('certCanvas');
+  const link = document.createElement('a');
+  link.download = 'Сертификат_' + name.replace(/\s+/g,'_').substring(0,40) + '.jpg';
+  link.href = canvas.toDataURL('image/jpeg', 0.96);
+  link.click();
+}
+
+function drawCertificate(name) {
+  const canvas = document.getElementById('certCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1600, H = 1130;
+
+  // ── BACKGROUND ──────────────────────────────────────────────
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0,   '#eef6ff');
+  bg.addColorStop(0.35,'#f6f2ff');
+  bg.addColorStop(0.7, '#fff8f0');
+  bg.addColorStop(1,   '#f0f7ff');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft glows
+  [
+    [180, 180, 0, 180, 180, 520, [79,156,249,0.14]],
+    [W-180, H-180, 0, W-180, H-180, 480, [167,139,250,0.14]],
+    [W/2, H/2, 0, W/2, H/2, 380, [255,200,80,0.07]],
+  ].forEach(([x1,y1,r0,x2,y2,r1,c]) => {
+    const g = ctx.createRadialGradient(x1,y1,r0,x2,y2,r1);
+    g.addColorStop(0,`rgba(${c[0]},${c[1]},${c[2]},${c[3]})`);
+    g.addColorStop(1,'transparent');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  });
+
+  // ── COLOR BANDS top & bottom ─────────────────────────────────
+  const bandGrad = ctx.createLinearGradient(0,0,W,0);
+  bandGrad.addColorStop(0,'#4f9cf9');
+  bandGrad.addColorStop(0.5,'#7c6af7');
+  bandGrad.addColorStop(1,'#a78bfa');
+  ctx.fillStyle = bandGrad;
+  ctx.fillRect(0, 0, W, 14);
+  ctx.fillStyle = 'rgba(79,156,249,0.12)';
+  ctx.fillRect(0, 14, W, 4);
+
+  ctx.fillStyle = bandGrad;
+  ctx.fillRect(0, H-14, W, 14);
+  ctx.fillStyle = 'rgba(79,156,249,0.12)';
+  ctx.fillRect(0, H-18, W, 4);
+
+  // ── BORDER ──────────────────────────────────────────────────
+  ctx.save();
+  ctx.strokeStyle = bandGrad;
+  ctx.lineWidth = 2.5;
+  rrect(ctx, 36, 36, W-72, H-72, 18);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(79,156,249,0.13)';
+  ctx.lineWidth = 1;
+  rrect(ctx, 50, 50, W-100, H-100, 12);
+  ctx.stroke();
+  ctx.restore();
+
+  // ── CORNER ORNAMENTS ────────────────────────────────────────
+  [[58,58,1],[W-58,58,2],[58,H-58,3],[W-58,H-58,4]].forEach(([x,y,p]) => corner(ctx,x,y,p));
+
+  // ── TOP ICON ────────────────────────────────────────────────
+  topIcon(ctx, W/2, 140);
+
+  // ── СЕРТИФИКАТ ──────────────────────────────────────────────
+  ctx.save();
+  ctx.font = 'bold 100px Playfair Display, serif';
+  const tg = ctx.createLinearGradient(W/2-300,0,W/2+300,0);
+  tg.addColorStop(0,'#4f9cf9'); tg.addColorStop(0.5,'#7c6af7'); tg.addColorStop(1,'#a78bfa');
+  ctx.fillStyle = tg;
+  ctx.textAlign = 'center';
+  ctx.shadowColor='rgba(79,156,249,0.22)'; ctx.shadowBlur=22;
+  ctx.fillText('СЕРТИФИКАТ', W/2, 308);
+  ctx.restore();
+
+  colorDivider(ctx, W/2, 335, 430);
+
+  // ── "Осы сертификат берілді" ──────────────────────────────────
+  ctx.font = 'italic 22px Cormorant Garamond, serif';
+  ctx.fillStyle = '#8090b5';
+  ctx.textAlign = 'center';
+  ctx.fillText('Осы сертификат берілді', W/2, 405);
+
+  // ── NAME ────────────────────────────────────────────────────
+  ctx.save();
+  const fs = Math.min(84, Math.max(46, 84 - Math.max(0, name.length-20)*2));
+  ctx.font = `italic ${fs}px Cormorant Garamond, serif`;
+  const ng = ctx.createLinearGradient(W/2-340,0,W/2+340,0);
+  ng.addColorStop(0,'#2563c0'); ng.addColorStop(0.5,'#5b3fc8'); ng.addColorStop(1,'#7c3aed');
+  ctx.fillStyle = ng;
+  ctx.textAlign = 'center';
+  ctx.shadowColor='rgba(79,100,220,0.22)'; ctx.shadowBlur=28;
+  ctx.fillText(name, W/2, 510);
+  ctx.restore();
+
+  // Name underline
+  ctx.save();
+  ctx.font = `italic ${fs}px Cormorant Garamond, serif`;
+  const nm = ctx.measureText(name);
+  const uw = Math.min(820, Math.max(280, nm.width+100));
+  const ug = ctx.createLinearGradient(W/2-uw/2,0,W/2+uw/2,0);
+  ug.addColorStop(0,'transparent');
+  ug.addColorStop(0.25,'rgba(79,156,249,0.55)');
+  ug.addColorStop(0.75,'rgba(167,139,250,0.55)');
+  ug.addColorStop(1,'transparent');
+  ctx.fillStyle=ug;
+  ctx.fillRect(W/2-uw/2, 527, uw, 2);
+  ctx.restore();
+
+  // ── "аяқтады" ───────────────────────────────────────────────
+  ctx.font = '400 19px Nunito, sans-serif';
+  ctx.fillStyle = '#6a7a9a';
+  ctx.textAlign = 'center';
+  ctx.fillText('Шебер сынып бағдарламасын сәтті аяқтады', W/2, 578);
+
+  // ── TOPIC BOX ───────────────────────────────────────────────
+  topicBox(ctx, W/2, 665, 960, 96);
+
+  // ── BOTTOM: date | seal | sig ────────────────────────────────
+  const today = new Date();
+  const months = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+  const ds = `${today.getDate()} ${months[today.getMonth()]} ${today.getFullYear()} ж.`;
+
+  // Date left
+  ctx.font = '700 12px Nunito, sans-serif';
+  ctx.fillStyle = '#a0b0cc';
+  ctx.textAlign = 'left';
+  ctx.fillText('БЕРІЛГЕН КҮН', 155, 840);
+  ctx.font = 'italic 24px Cormorant Garamond, serif';
+  ctx.fillStyle = '#3a5080';
+  ctx.fillText(ds, 155, 875);
+  const lg1=ctx.createLinearGradient(155,0,375,0);
+  lg1.addColorStop(0,'rgba(79,156,249,0.5)'); lg1.addColorStop(1,'transparent');
+  ctx.fillStyle=lg1; ctx.fillRect(155,888,220,1.5);
+
+  // Seal center
+  seal(ctx, W/2, 858);
+
+  // Sig right
+  const lg2=ctx.createLinearGradient(W-390,0,W-150,0);
+  lg2.addColorStop(0,'transparent'); lg2.addColorStop(1,'rgba(167,139,250,0.5)');
+  ctx.fillStyle=lg2; ctx.fillRect(W-390,888,240,1.5);
+  ctx.font='700 12px Nunito, sans-serif';
+  ctx.fillStyle='#a0b0cc';
+  ctx.textAlign='center';
+  ctx.fillText('ҰЙЫМДАСТЫРУШЫ', W-270, 840);
+
+  // ── SCHOOL DIVIDER ───────────────────────────────────────────
+  const sdg=ctx.createLinearGradient(100,0,W-100,0);
+  sdg.addColorStop(0,'transparent');
+  sdg.addColorStop(0.2,'rgba(79,156,249,0.3)');
+  sdg.addColorStop(0.8,'rgba(167,139,250,0.3)');
+  sdg.addColorStop(1,'transparent');
+  ctx.fillStyle=sdg;
+  ctx.fillRect(100, 928, W-200, 1.5);
+
+  // ── SCHOOL NAME ──────────────────────────────────────────────
+  ctx.font='700 14px Nunito, sans-serif';
+  ctx.fillStyle='#8090b5';
+  ctx.textAlign='center';
+  ctx.fillText('Беруші ұйым:', W/2, 975);
+
+  ctx.save();
+  ctx.font = 'bold 24px Nunito, sans-serif';
+  const sg=ctx.createLinearGradient(W/2-380,0,W/2+380,0);
+  sg.addColorStop(0,'#4f9cf9'); sg.addColorStop(0.5,'#7c6af7'); sg.addColorStop(1,'#a78bfa');
+  ctx.fillStyle=sg;
+  ctx.textAlign='center';
+  ctx.shadowColor='rgba(79,156,249,0.2)'; ctx.shadowBlur=10;
+  ctx.fillText('"Қаражантақ жалпы білім беретін мектеп" КММ', W/2, 1018);
+  ctx.restore();
+
+  // Bottom dots
+  const dc=['#4f9cf9','#7c6af7','#a78bfa','#7c6af7','#4f9cf9'];
+  dc.forEach((c,i)=>{
+    ctx.fillStyle=c; ctx.globalAlpha=0.4+(i===2?0.25:0);
+    ctx.beginPath(); ctx.arc(W/2-36+i*18, 1065, i===2?5:3, 0,Math.PI*2); ctx.fill();
+  });
+  ctx.globalAlpha=1;
+}
+
+// ── Helpers ──────────────────────────────────────────────────
+
+function rrect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();
+}
+
+function corner(ctx,x,y,pos){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale((pos===2||pos===4)?-1:1, (pos===3||pos===4)?-1:1);
+  ctx.strokeStyle='rgba(79,156,249,0.45)'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(58,0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,58); ctx.stroke();
+  ctx.fillStyle='rgba(124,106,247,0.65)';
+  ctx.beginPath(); ctx.arc(0,0,5.5,0,Math.PI*2); ctx.fill();
+  ctx.save();
+  ctx.translate(22,22); ctx.rotate(Math.PI/4);
+  ctx.strokeStyle='rgba(167,139,250,0.5)'; ctx.lineWidth=1.5;
+  ctx.strokeRect(-7,-7,14,14);
+  ctx.restore();
+  ctx.restore();
+}
+
+function topIcon(ctx,cx,cy){
+  ctx.save(); ctx.translate(cx,cy);
+  const glow=ctx.createRadialGradient(0,0,0,0,0,60);
+  glow.addColorStop(0,'rgba(79,156,249,0.2)'); glow.addColorStop(1,'transparent');
+  ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(0,0,60,0,Math.PI*2); ctx.fill();
+  const cg=ctx.createLinearGradient(-36,-36,36,36);
+  cg.addColorStop(0,'#4f9cf9'); cg.addColorStop(1,'#a78bfa');
+  ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(0,0,38,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.shadowColor='rgba(255,255,255,0.9)'; ctx.shadowBlur=8;
+  ctx.font='bold 32px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('★',0,1);
+  ctx.restore();
+}
+
+function colorDivider(ctx,cx,y,hw){
+  const lg=ctx.createLinearGradient(cx-hw,0,cx+hw,0);
+  lg.addColorStop(0,'transparent');
+  lg.addColorStop(0.15,'rgba(79,156,249,0.5)');
+  lg.addColorStop(0.5,'rgba(124,106,247,0.7)');
+  lg.addColorStop(0.85,'rgba(167,139,250,0.5)');
+  lg.addColorStop(1,'transparent');
+  ctx.fillStyle=lg; ctx.fillRect(cx-hw,y,hw*2,2);
+  ctx.save(); ctx.translate(cx,y+1); ctx.rotate(Math.PI/4);
+  const dg=ctx.createLinearGradient(-7,-7,7,7);
+  dg.addColorStop(0,'#4f9cf9'); dg.addColorStop(1,'#a78bfa');
+  ctx.fillStyle=dg; ctx.fillRect(-7,-7,14,14); ctx.restore();
+}
+
+function topicBox(ctx,cx,cy,bw,bh){
+  const bx=cx-bw/2, by=cy-bh/2;
+  ctx.save();
+  ctx.shadowColor='rgba(79,156,249,0.13)'; ctx.shadowBlur=22; ctx.shadowOffsetY=7;
+  const bg=ctx.createLinearGradient(bx,by,bx+bw,by+bh);
+  bg.addColorStop(0,'rgba(239,246,255,0.92)'); bg.addColorStop(1,'rgba(245,240,255,0.92)');
+  ctx.fillStyle=bg; rrect(ctx,bx,by,bw,bh,18); ctx.fill();
+  ctx.restore();
+  const bord=ctx.createLinearGradient(bx,0,bx+bw,0);
+  bord.addColorStop(0,'rgba(79,156,249,0.4)'); bord.addColorStop(1,'rgba(167,139,250,0.4)');
+  ctx.strokeStyle=bord; ctx.lineWidth=1.5;
+  rrect(ctx,bx,by,bw,bh,18); ctx.stroke();
+
+  ctx.font='700 12px Nunito, sans-serif';
+  ctx.fillStyle='#8090b8'; ctx.textAlign='center';
+  ctx.fillText('ШЕБЕР СЫНЫП ТАҚЫРЫБЫ', cx, by+28);
+
+  ctx.save();
+  ctx.font='italic 600 21px Cormorant Garamond, serif';
+  const tg=ctx.createLinearGradient(cx-360,0,cx+360,0);
+  tg.addColorStop(0,'#2563c0'); tg.addColorStop(0.5,'#5b3fc8'); tg.addColorStop(1,'#7c3aed');
+  ctx.fillStyle=tg; ctx.textAlign='center';
+  ctx.fillText('Жасанды интеллект және геймификация:', cx, by+59);
+  ctx.fillText('заманауи сабақтың жаңа мүмкіндіктері', cx, by+84);
+  ctx.restore();
+}
+
+function seal(ctx,cx,cy){
+  ctx.save(); ctx.translate(cx,cy);
+  const r=54;
+  const glow=ctx.createRadialGradient(0,0,r*0.4,0,0,r+18);
+  glow.addColorStop(0,'rgba(79,156,249,0.12)'); glow.addColorStop(1,'transparent');
+  ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(0,0,r+18,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(124,106,247,0.5)'; ctx.lineWidth=2;
+  ctx.setLineDash([5,3]); ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke();
+  ctx.setLineDash([]);
+  const ic=ctx.createLinearGradient(-r*0.7,-r*0.7,r*0.7,r*0.7);
+  ic.addColorStop(0,'#4f9cf9'); ic.addColorStop(1,'#a78bfa');
+  ctx.fillStyle=ic; ctx.beginPath(); ctx.arc(0,0,r*0.63,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.shadowColor='rgba(255,255,255,0.9)'; ctx.shadowBlur=8;
+  ctx.font='bold 28px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('★',0,0);
+  ctx.shadowBlur=0; ctx.font='700 8px Nunito, sans-serif';
+  ctx.fillStyle='rgba(79,156,249,0.7)';
+  const ct='РЕСМИ СЕРТИФИКАТ • OFFICIAL • ';
+  for(let i=0;i<ct.length;i++){
+    ctx.save();
+    ctx.rotate((i/ct.length)*Math.PI*2-Math.PI/2);
+    ctx.translate(0,-(r+10)); ctx.rotate(Math.PI/2);
+    ctx.fillText(ct[i],0,0); ctx.restore();
+  }
+  ctx.restore();
+}
+
+document.getElementById('nameInput').addEventListener('keydown', e => {
+  if(e.key==='Enter') generateCert();
+});
+</script>
+</body>
+</html>
